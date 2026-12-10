@@ -20,7 +20,7 @@ The palette is [Solarized](https://ethanschoonover.com/solarized/) by Ethan Scho
 - **Tab bar.** 46 px tall across the work column, `chrome`, with a 1 px `border` bottom rule. It is also a window drag handle. Tabs are 29 px pills with 10 px horizontal padding, radius 7 and 12.8 px text. The active tab is `raised` (`#fdf6e3` light, `#0a4551` dark) with a `border` and `foreground` text; inactive tabs are chrome with `muted` text. A tab shows a 14 px program icon, its name, a working spinner or status dot, and a 12 px close x on the active tab. The + button is 26 px. Files and Changes are 26 px buttons with 14 px icons and 12 px labels: chrome when closed, `#268bd22e` with `foreground` text when open. On Windows and Linux the bar draws minimize, maximize and close at the right; on macOS the native traffic lights are over the sidebar.
 - **Terminal.** The work body is `canvas`, with a 10 px margin around the active tab's panes. Each pane is a radius-9 card on `background` with a 1 px `border`; the focused pane's border becomes 1 px `#268bd2`. Split panes are separated by 8 px of `canvas`; unfocused panes are veiled 16% toward the terminal background. A lone pane is still framed.
 - **Pane header.** 30 px on top of each pane: `background`, 1 px `border` bottom rule, 10 px horizontal padding, 8 px gap, 12 px text. It shows the program icon and name in `foreground`, the folder in `dim`, and the status mark. On hover it adds split-right, split-down, zoom and close buttons (14 px icons, 3 px padding, radius 4). Clicking the header focuses that pane.
-- **Terminal type.** JetBrains Mono 13 px, weight 400 (bold 700), line height 1.15, cell width 1, padding 8 px vertical and 16 px horizontal. The terminal background is `background`; the text is `terminal_foreground` (`#657b83` light, `#839496` dark). The UI font is Geist; the mods keep their own sizes.
+- **Terminal type.** JetBrains Mono 13 px, weight 400 (bold 700), line height 1.1, cell width 1, padding 8 px vertical and 16 px horizontal. The terminal background is `background`; the text is `terminal_foreground` (`#657b83` light, `#839496` dark). The UI font is Geist; the mods keep their own sizes.
 - **Files and Changes panel.** Hidden by default. When opened it is a 340 px column (min 280, max 760) of `chrome` with 10 px padding, behind a 1 px `border` divider. It is a stack: Files first, Changes second. Both are the shipped mods with `{ "bare": true }`, so the panel chrome shows through and the mods draw a 32 px header. Clicking the open button again hides the column.
 - **Status strip.** 28 px, `chrome`, 1 px `border` top rule, 14 px horizontal padding, 16 px gaps, 11.8 px `muted`. From the left: a monitor or server icon and "This computer" or the machine name; a branch icon and branch when the space has one; a 6 px dot and "N agents"; when any agent is blocked, "· N needs you" in `#cb4b16`. On the right, the command-palette shortcut in `dim`; clicking it opens the palette.
 
@@ -148,7 +148,7 @@ The root look:
   "font_weight_bold": 700,
   "ui_font": "Geist",
   "terminal_padding": [8, 16],
-  "terminal_line_height": 1.15,
+  "terminal_line_height": 1.1,
   "terminal_cell_width": 1
 }
 ```
