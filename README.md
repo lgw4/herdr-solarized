@@ -30,13 +30,13 @@ The terminal previews show illustrative content. A fresh install shows whatever 
 
 ### Through Herdr
 
-Ask Herdr's agent to add this layout:
+Ask Herdr's agent:
 
 ```
-herdr.dev/layouts/lgw4/solarized
+Read ~/.config/herdr-app/AGENTS.md, then add this layout: https://github.com/lgw4/herdr-solarized/tree/main
 ```
 
-or install from the GitHub URL. Herdr's generic installer copies the layout file and mod folders. Solarized uses only shipped mods, but it does need both theme files, so copy them yourself (see below) if they are missing afterward.
+Solarized uses only shipped mods, but the generic install does not copy themes. If the two Solarized theme files are missing afterward, copy them yourself (see below).
 
 ### Manually
 
