@@ -1,6 +1,6 @@
 # Solarized for Herdr
 
-A Herdr layout built around Ethan Schoonover's [Solarized](https://ethanschoonover.com/solarized/) palette. It ships a matched light and dark theme, follows the system appearance, and swaps between them live. The layout uses Herdr's default sidebar and tab chrome, with a 46 px tab bar, a framed terminal card, a collapsible Files/Changes panel, and a 28 px status strip.
+A Herdr layout built around Ethan Schoonover's [Solarized](https://ethanschoonover.com/solarized/) palette. It ships a matched light and dark theme, follows the system appearance, and swaps between them live. The layout uses Herdr's default sidebar and tab chrome, with a 46 px tab bar, an inset terminal with no outline, a collapsible Files/Changes panel, and a 28 px status strip.
 
 | Light | Dark |
 |---|---|
@@ -15,7 +15,7 @@ The terminal previews show illustrative content. A fresh install shows whatever 
 - **Default sidebar and tabs.** The shipped `sheet-side` and `sheet-tabs` mods provide the search field, sidebar toggle, machine grouping, helpers, tab menu, and Files/Changes buttons.
 - **Canonical colors.** Solarized base tones and the full 16-color ANSI palette, at JetBrains Mono 13 px. Geist for the UI.
 - **One blue accent.** Focus, selection, working status, and interactive controls use Solarized blue; everything else stays in the base tones.
-- **Framed panes.** Every pane is a rounded card with a 30 px header. The focused pane gets a blue border; the others are veiled.
+- **Quiet panes.** Every pane has a 30 px header and a 10 px inset. No outline is drawn; unfocused panes are veiled 16%.
 - **Files and Changes.** A resizable side panel using Herdr's shipped `files` and `changes` mods in bare mode.
 - **Status strip.** Machine, git branch, agent count, blocked count, and the command palette hint.
 
