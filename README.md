@@ -1,19 +1,20 @@
 # Solarized for Herdr
 
-A Herdr layout built around Ethan Schoonover's [Solarized](https://ethanschoonover.com/solarized/) palette. It ships a matched light and dark theme, follows the system appearance, and swaps between them live. The window is a 260 px sidebar for spaces and agents, a 46 px tab bar, a framed terminal card, a collapsible Files/Changes panel, and a 28 px status strip.
+A Herdr layout built around Ethan Schoonover's [Solarized](https://ethanschoonover.com/solarized/) palette. It ships a matched light and dark theme, follows the system appearance, and swaps between them live. The layout uses Herdr's default sidebar and tab chrome, with a 46 px tab bar, a framed terminal card, a collapsible Files/Changes panel, and a 28 px status strip.
 
 | Light | Dark |
 |---|---|
 | ![Solarized light](preview.png) | ![Solarized dark](preview-dark.png) |
 
-The terminal previews show an illustrative palette. A fresh install shows whatever shell or agent is running.
+The terminal previews show illustrative content. A fresh install shows whatever shell or agent is running.
 
 ## Features
 
 - **Light and dark as a pair.** `solarized-light` and `solarized-dark` switch with the system appearance, or with `appearance` in `settings.json`. No restart.
+- **The default layout's options.** Pane gaps, Sidebar button, Space marks, and Helpers appear in **Settings → Look** and work as they do in Herdr's default layout.
+- **Default sidebar and tabs.** The shipped `sheet-side` and `sheet-tabs` mods provide the search field, sidebar toggle, machine grouping, helpers, tab menu, and Files/Changes buttons.
 - **Canonical colors.** Solarized base tones and the full 16-color ANSI palette, at JetBrains Mono 13 px. Geist for the UI.
 - **One blue accent.** Focus, selection, working status, and interactive controls use Solarized blue; everything else stays in the base tones.
-- **Live sidebar.** Spaces, agent groups, working/blocked/done/idle marks, pinning, reordering, and a compact rail below 160 px.
 - **Framed panes.** Every pane is a rounded card with a 30 px header. The focused pane gets a blue border; the others are veiled.
 - **Files and Changes.** A resizable side panel using Herdr's shipped `files` and `changes` mods in bare mode.
 - **Status strip.** Machine, git branch, agent count, blocked count, and the command palette hint.
@@ -21,7 +22,7 @@ The terminal previews show an illustrative palette. A fresh install shows whatev
 ## Requirements
 
 - Herdr 0.1.21 or newer. The layout was built and checked against 0.1.21.
-- The seven mods Herdr already ships: `spaces`, `agents`, `tabs`, `pane`, `files`, `changes`, and `workspace-status`.
+- The mods Herdr ships: `sheet-side`, `sheet-tabs`, `pane`, `files`, `changes`, and `workspace-status`.
 - JetBrains Mono and Geist, both bundled with Herdr.
 
 ## Install
@@ -34,7 +35,7 @@ Ask Herdr's agent to add this layout:
 herdr.dev/layouts/lgw4/solarized
 ```
 
-or install from the GitHub URL. Herdr's generic installer copies the layout file and mod folders but not `themes/`, so copy both theme files yourself (see below) if they are missing afterward.
+or install from the GitHub URL. Herdr's generic installer copies the layout file and mod folders. Solarized uses only shipped mods, but it does need both theme files, so copy them yourself (see below) if they are missing afterward.
 
 ### Manually
 
@@ -45,16 +46,25 @@ cd herdr-solarized
 HERDR_HOME="${HERDR_APP_HOME:-$HOME/.config/herdr-app}"
 
 cp layouts/solarized.json "$HERDR_HOME/layouts/"
-cp -R mods/solarized-head "$HERDR_HOME/mods/"
 cp themes/solarized-light.json themes/solarized-dark.json "$HERDR_HOME/themes/"
 
-herdr-app check "$HERDR_HOME/mods/solarized-head"
 herdr-app do layout.switch --name solarized
 ```
 
 The layout appears immediately; no restart is needed.
 
-> **Name clashes:** do not overwrite an existing `solarized-head` mod or `solarized-light` / `solarized-dark` theme. Rename the copies and update the `mod` and `theme` values in `layouts/solarized.json` first. `RECIPE.md` lists every reference to change.
+> **Name clashes:** do not overwrite existing `solarized-light` or `solarized-dark` theme files. Rename the copies and update the `theme` values in `layouts/solarized.json` first. `RECIPE.md` lists every reference to change.
+
+## Layout options
+
+The layout declares the same four options as Herdr's default layout. They appear in **Settings → Look** while Solarized is active.
+
+| Option | Choices | Default | Effect |
+|---|---|---|---|
+| Pane gaps | Off, 4, 8, 12 | Off | Space between split panes. |
+| Sidebar button | Fold to rail, Hide | Fold to rail | What the sidebar toggle does. Hide adds a restore button to the tab bar. |
+| Space marks | Color, Letter | Color | Whether spaces show a color dot or a lettered square. |
+| Helpers | Show, Folded | Show | Whether an agent's helpers start shown or folded. Your own folds are kept. |
 
 ## Choose the appearance
 
@@ -70,24 +80,28 @@ Use `"light"` for the light half, or remove the key to follow the system again. 
 
 | Path | Purpose |
 |---|---|
-| `layouts/solarized.json` | The layout: node tree, sizes, pane frame, fonts, and theme pair. |
-| `mods/solarized-head/` | The one custom mod: sun mark, `SOLARIZED` wordmark, and eight accent chips. |
+| `layouts/solarized.json` | The layout: node tree, options, sizes, pane frame, fonts, and theme pair. |
 | `themes/solarized-light.json` | Light theme colors and ANSI palette. |
 | `themes/solarized-dark.json` | Dark theme colors and ANSI palette. |
 | `RECIPE.md` | The full build recipe: every size, color, behavior, and caveat. |
 | `preview.png`, `preview-dark.png` | Screenshots, light and dark. |
 
-There is no `keys.json`; the layout adds no shortcuts.
+There is no `keys.json` and no custom mod; the layout adds no shortcuts.
 
 ## Uninstall
 
-Switch to another layout, then remove the three installed pieces:
+Switch to another layout, then remove the installed pieces:
 
 ```sh
 HERDR_HOME="${HERDR_APP_HOME:-$HOME/.config/herdr-app}"
 rm "$HERDR_HOME/layouts/solarized.json"
-rm -R "$HERDR_HOME/mods/solarized-head"
 rm "$HERDR_HOME/themes/solarized-light.json" "$HERDR_HOME/themes/solarized-dark.json"
+```
+
+If an older install copied `mods/solarized-head`, remove it too:
+
+```sh
+rm -R "$HERDR_HOME/mods/solarized-head"
 ```
 
 ## Credits
