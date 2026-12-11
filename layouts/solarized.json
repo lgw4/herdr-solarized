@@ -112,6 +112,35 @@
           "label": "Folded"
         }
       ]
+    },
+    "typography": {
+      "kind": "choice",
+      "label": "Typography",
+      "description": "Solarized's type, or your Size and fonts settings.",
+      "default": "solarized",
+      "choices": [
+        {
+          "value": "solarized",
+          "label": "Solarized"
+        },
+        {
+          "value": "settings",
+          "label": "My settings"
+        }
+      ],
+      "set": {
+        "settings": {
+          "root": {
+            "font": null,
+            "font_size": null,
+            "font_weight": null,
+            "font_weight_bold": null,
+            "ui_font": null,
+            "terminal_line_height": null,
+            "terminal_cell_width": null
+          }
+        }
+      }
     }
   },
   "titlebar": "none",
