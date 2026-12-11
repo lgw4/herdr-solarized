@@ -2,6 +2,118 @@
   "id": "root",
   "type": "column",
   "title": "Solarized",
+  "options": {
+    "pane_gaps": {
+      "kind": "choice",
+      "label": "Pane gaps",
+      "description": "Space between split panes.",
+      "default": "off",
+      "choices": [
+        {
+          "value": "off",
+          "label": "Off"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        },
+        {
+          "value": "8",
+          "label": "8"
+        },
+        {
+          "value": "12",
+          "label": "12"
+        }
+      ],
+      "set": {
+        "off": {
+          "main": {
+            "content": {
+              "pane": {
+                "gap": 0
+              }
+            }
+          }
+        },
+        "4": {
+          "main": {
+            "content": {
+              "pane": {
+                "gap": 4
+              }
+            }
+          }
+        },
+        "8": {
+          "main": {
+            "content": {
+              "pane": {
+                "gap": 8
+              }
+            }
+          }
+        },
+        "12": {
+          "main": {
+            "content": {
+              "pane": {
+                "gap": 12
+              }
+            }
+          }
+        }
+      }
+    },
+    "sidebar_button": {
+      "kind": "choice",
+      "label": "Sidebar button",
+      "description": "What clicking the sidebar button does.",
+      "default": "rail",
+      "choices": [
+        {
+          "value": "rail",
+          "label": "Fold to rail"
+        },
+        {
+          "value": "hide",
+          "label": "Hide"
+        }
+      ]
+    },
+    "space_marks": {
+      "kind": "choice",
+      "label": "Space marks",
+      "description": "How spaces are marked in the sidebar.",
+      "default": "color",
+      "choices": [
+        {
+          "value": "color",
+          "label": "Color"
+        },
+        {
+          "value": "letter",
+          "label": "Letter"
+        }
+      ]
+    },
+    "helpers": {
+      "kind": "choice",
+      "label": "Helpers",
+      "description": "How an agent's helpers start in the agents list. Your own folds are kept.",
+      "default": "show",
+      "choices": [
+        {
+          "value": "show",
+          "label": "Show"
+        },
+        {
+          "value": "folded",
+          "label": "Folded"
+        }
+      ]
+    }
+  },
   "titlebar": "none",
   "traffic_lights": [
     14,
@@ -46,36 +158,70 @@
           "background": "chrome",
           "children": [
             {
-              "id": "sidebar-head",
+              "id": "sidebar-top",
               "type": "block",
               "size": {
                 "px": 46
               },
               "window_drag": true,
               "content": {
-                "mod": "solarized-head"
+                "mod": "sheet-side",
+                "props": {
+                  "part": "top"
+                }
               }
             },
             {
-              "id": "spaces",
-              "type": "block",
-              "size": {
-                "px": 220
+              "id": "sidebar-lists",
+              "type": "column",
+              "divider": {
+                "width": 1,
+                "color": "border",
+                "hover": "accent",
+                "active": "accent"
               },
-              "min": 90,
-              "content": {
-                "mod": "spaces"
-              }
+              "children": [
+                {
+                  "id": "spaces",
+                  "type": "block",
+                  "size": {
+                    "weight": 1
+                  },
+                  "min": 90,
+                  "content": {
+                    "mod": "sheet-side",
+                    "props": {
+                      "part": "spaces"
+                    }
+                  }
+                },
+                {
+                  "id": "agents",
+                  "type": "block",
+                  "size": {
+                    "weight": 1
+                  },
+                  "min": 90,
+                  "content": {
+                    "mod": "sheet-side",
+                    "props": {
+                      "part": "agents"
+                    }
+                  }
+                }
+              ]
             },
             {
-              "id": "agents",
+              "id": "sidebar-footer",
               "type": "block",
               "size": {
-                "weight": 1
+                "px": 32
               },
-              "min": 100,
               "content": {
-                "mod": "agents"
+                "mod": "sheet-side",
+                "props": {
+                  "part": "foot"
+                }
               }
             }
           ]
@@ -93,8 +239,9 @@
                 "px": 46
               },
               "window_drag": true,
+              "background": "chrome",
               "content": {
-                "mod": "tabs"
+                "mod": "sheet-tabs"
               }
             },
             {
@@ -106,6 +253,15 @@
                 "color": "border"
               },
               "children": [
+                {
+                  "id": "sheet-left-margin",
+                  "type": "row",
+                  "size": {
+                    "px": 8
+                  },
+                  "hidden": true,
+                  "children": []
+                },
                 {
                   "id": "main",
                   "type": "block",
