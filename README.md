@@ -13,7 +13,8 @@ The terminal previews show illustrative content. A fresh install shows whatever 
 - **Light and dark as a pair.** `solarized-light` and `solarized-dark` switch with the system appearance, or with `appearance` in `settings.json`. No restart.
 - **The default layout's options.** Pane gaps, Sidebar button, Space marks, and Helpers appear in **Settings → Look** and work as they do in Herdr's default layout.
 - **Default sidebar and tabs.** The shipped `sheet-side` and `sheet-tabs` mods provide the search field, sidebar toggle, machine grouping, helpers, tab menu, and Files/Changes buttons.
-- **Canonical colors.** Solarized base tones and the full 16-color ANSI palette, at JetBrains Mono 13 px. Geist for the UI.
+- **Typography you can change.** Solarized defaults to JetBrains Mono 13 px, weight 400, 110% line height, and cell width 1. A Typography option switches to your own **Size and fonts** settings.
+- **Canonical colors.** Solarized base tones and the full 16-color ANSI palette. Geist for the UI.
 - **One blue accent.** Focus, selection, working status, and interactive controls use Solarized blue; everything else stays in the base tones.
 - **Quiet panes.** Every pane has a 30 px header and a 10 px inset. No outline is drawn; unfocused panes are veiled 16%.
 - **Files and Changes.** A resizable side panel using Herdr's shipped `files` and `changes` mods in bare mode.
@@ -57,7 +58,7 @@ The layout appears immediately; no restart is needed.
 
 ## Layout options
 
-The layout declares the same four options as Herdr's default layout. They appear in **Settings → Look** while Solarized is active.
+The layout declares the same four options as Herdr's default layout, plus a Solarized-only Typography option. They appear in **Settings → Look** while Solarized is active.
 
 | Option | Choices | Default | Effect |
 |---|---|---|---|
@@ -65,6 +66,7 @@ The layout declares the same four options as Herdr's default layout. They appear
 | Sidebar button | Fold to rail, Hide | Fold to rail | What the sidebar toggle does. Hide adds a restore button to the tab bar. |
 | Space marks | Color, Letter | Color | Whether spaces show a color dot or a lettered square. |
 | Helpers | Show, Folded | Show | Whether an agent's helpers start shown or folded. Your own folds are kept. |
+| Typography | Solarized, My settings | Solarized | **Solarized** keeps JetBrains Mono 13, weight 400, 110% line height, and cell width 1. **My settings** releases those fields to the global **Size and fonts** controls. |
 
 ## Choose the appearance
 
