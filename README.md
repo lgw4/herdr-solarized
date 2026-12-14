@@ -13,7 +13,7 @@ The terminal previews show illustrative content. A fresh install shows whatever 
 - **Light and dark as a pair.** `solarized-light` and `solarized-dark` switch with the system appearance, or with `appearance` in `settings.json`. No restart.
 - **The default layout's options.** Pane gaps, Sidebar button, Space marks, and Helpers appear in **Settings → Look** and work as they do in Herdr's default layout.
 - **Default sidebar and tabs.** The shipped `sheet-side` and `sheet-tabs` mods provide the search field, sidebar toggle, machine grouping, helpers, tab menu, and Files/Changes buttons. Spaces is capped at 220 px so Agents gets the remaining sidebar height.
-- **Typography you can change.** Solarized defaults to JetBrains Mono 13 px, weight 400, 110% line height, and cell width 1. A Typography option switches to your own **Size and fonts** settings.
+- **Typography you can change.** Solarized defaults to JetBrains Mono 13 px, weight 400, 125% line height, and cell width 1. A Typography option switches to your own **Size and fonts** settings.
 - **Canonical palette.** The full 16-color Solarized ANSI palette and canonical base tones, with accessible UI tints where small text needs more contrast. Geist for the UI.
 - **One blue accent.** Focus, selection, working status, and interactive controls use Solarized blue or its accessible tint; everything else stays in the base tones.
 - **Quiet panes.** Every pane has a 30 px header and a 10 px inset. A lone pane has no outline; in a split, the focused pane gets a 1 px blue outline and unfocused panes are veiled 28%.
@@ -67,7 +67,7 @@ The layout declares the same four options as Herdr's default layout, plus a Sola
 | Sidebar button | Fold to rail, Hide | Fold to rail | What the sidebar toggle does. Hide adds a restore button to the tab bar. |
 | Space marks | Color, Letter | Letter | Whether spaces show a color dot or a lettered square. |
 | Helpers | Show, Folded | Show | Whether an agent's helpers start shown or folded. Your own folds are kept. |
-| Typography | Solarized, My settings | Solarized | **Solarized** keeps JetBrains Mono 13, weight 400, 110% line height, and cell width 1. **My settings** releases those fields to the global **Size and fonts** controls. |
+| Typography | Solarized, My settings | Solarized | **Solarized** keeps JetBrains Mono 13, weight 400, 125% line height, and cell width 1. **My settings** releases those fields to the global **Size and fonts** controls. |
 
 ## Choose the appearance
 

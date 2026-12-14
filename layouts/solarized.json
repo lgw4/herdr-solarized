@@ -162,7 +162,7 @@
     8,
     16
   ],
-  "terminal_line_height": 1.1,
+  "terminal_line_height": 1.25,
   "terminal_cell_width": 1,
   "children": [
     {
@@ -306,7 +306,7 @@
                   "content": {
                     "tab": "active",
                     "pane": {
-                      "gap": 8,
+                      "gap": 0,
                       "radius": 9,
                       "background": "background",
                       "border": {
