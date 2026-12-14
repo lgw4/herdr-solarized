@@ -12,7 +12,7 @@ The terminal previews show illustrative content. A fresh install shows whatever 
 
 - **Light and dark as a pair.** `solarized-light` and `solarized-dark` switch with the system appearance, or with `appearance` in `settings.json`. No restart.
 - **The default layout's options.** Pane gaps, Sidebar button, Space marks, and Helpers appear in **Settings → Look** and work as they do in Herdr's default layout.
-- **Default sidebar and tabs.** The shipped `sheet-side` and `sheet-tabs` mods provide the search field, sidebar toggle, machine grouping, helpers, tab menu, and Files/Changes buttons.
+- **Default sidebar and tabs.** The shipped `sheet-side` and `sheet-tabs` mods provide the search field, sidebar toggle, machine grouping, helpers, tab menu, and Files/Changes buttons. Spaces is capped at 220 px so Agents gets the remaining sidebar height.
 - **Typography you can change.** Solarized defaults to JetBrains Mono 13 px, weight 400, 110% line height, and cell width 1. A Typography option switches to your own **Size and fonts** settings.
 - **Canonical palette.** The full 16-color Solarized ANSI palette and canonical base tones, with accessible UI tints where small text needs more contrast. Geist for the UI.
 - **One blue accent.** Focus, selection, working status, and interactive controls use Solarized blue or its accessible tint; everything else stays in the base tones.
