@@ -1,6 +1,6 @@
 # Solarized
 
-A Herdr layout that follows the system appearance with a matched pair of Ethan Schoonover's Solarized themes. It keeps Herdr's default sidebar and tab chrome, so the default four layout options plus a Solarized Typography choice work here: the shipped `sheet-side` and `sheet-tabs` mods, skinned in Solarized. The structure is the same in both halves: a teal or sand chrome frame around one quiet terminal surface, a 260 px sidebar with spaces and agents on the left, a 46 px tab bar across the work column, a terminal inset 10 px with a 30 px pane header and no outline, and a 28 px status strip at the bottom. The terminal uses the canonical Solarized ANSI colors; its type defaults to JetBrains Mono 13 px and can follow the person's Size and fonts settings through the Typography option. The UI keeps to the Solarized base tones, with Solarized blue as the only interactive accent. The layout's own files are one JSON file and two theme files; it reuses six shipped mods.
+A Herdr layout that follows the system appearance with a matched pair of Ethan Schoonover's Solarized themes. It keeps Herdr's default sidebar and tab chrome, so the default four layout options plus a Solarized Typography choice work here: the shipped `sheet-side` and `sheet-tabs` mods, skinned in Solarized. The structure is the same in both halves: a teal or sand chrome frame around one quiet terminal surface, a 260 px sidebar with spaces and agents on the left, a 46 px tab bar across the work column, a terminal inset 10 px with a 30 px pane header and no outline, and a 28 px status strip at the bottom. The terminal uses the canonical Solarized ANSI colors; its type defaults to JetBrains Mono 13 px and can follow the person's Size and fonts settings through the Typography option. The UI keeps to the Solarized base tones, with an accessible Solarized-blue tint as the only interactive accent and accessible tints for status text where canonical accents fall below 4.5:1. The layout's own files are one JSON file and two theme files; it reuses six shipped mods.
 
 ![Solarized](preview.png)
 
@@ -13,7 +13,7 @@ The palette is [Solarized](https://ethanschoonover.com/solarized/) by Ethan Scho
 **What you see:**
 
 - **Window.** No system title bar. On macOS the native traffic lights sit at (14, 16) over the sidebar top; the shipped sidebar top keeps its controls on the right, clear of them. The root is a column: a body row fills the height, and a 28 px status strip sits under it. The body row is the 260 px sidebar and the work column, divided by 1 px of `border` (`#93a1a1` light, `#586e75` dark). The sidebar can be dragged between 44 and 420 px.
-- **Appearance.** The light half uses base3 `#fdf6e3` for the canvas and terminal, base2 `#eee8d5` for chrome and bars, base1 `#93a1a1` for borders, base01 `#586e75` for foreground, and base00 `#657b83` for body and terminal text. The dark half swaps those roles to base03 `#002b36`, base02 `#073642`, base01 `#586e75`, base1 `#93a1a1`, and base0 `#839496`. The accents stay the same in both.
+- **Appearance.** The light half uses base3 `#fdf6e3` for the canvas and terminal, base2 `#eee8d5` for chrome and bars, base1 `#93a1a1` for borders, base03 `#002b36` for foreground, base02 `#073642` for muted labels and dim metadata, and base01 `#586e75` for terminal text. The dark half uses base03 `#002b36` for the canvas and terminal, base02 `#073642` for chrome and bars, base01 `#586e75` for borders, base2 `#eee8d5` for foreground, base1 `#93a1a1` for muted labels and dim metadata, and base0 `#839496` for terminal text. The ANSI palette is canonical and identical in both. UI accent and status roles (`accent`, `solid`, `working`, `blocked`, `done`, `unknown`) use accessible tints of the Solarized accents; the light tints are darker and the dark tints lighter than the canonical accents, and dark `accent_foreground` and `solid_foreground` use base03. `foreground`, `muted`, `dim`, `accent`, `solid`, `working`, `blocked`, `done`, and `unknown` clear 4.5:1 on `canvas`, `chrome`, and `raised`; terminal text clears 4.5:1 on the terminal background; and `blocked` text clears 4.5:1 on its 15% tinted pill over `canvas`, `chrome`, `raised`, `hover`, and `selected`.
 - **Sidebar top.** 46 px tall, `chrome`, and the window drag handle. The shipped `sheet-side` top draws a 28 px search field (`Search or run`, with the command-palette shortcut when the width allows) and a 26 px sidebar toggle at the right. The toggle's icon and tooltip follow the Sidebar button option: Expand sidebar in the rail, Fold sidebar or Hide sidebar when open. On windowed macOS with native traffic lights and `titlebar: none`, the row is clear on the left so the lights show; the search field moves to the top of the Spaces list. In the rail on windowed macOS the row is blank; on other systems it centers the toggle.
 - **Spaces.** The shipped `sheet-side` Spaces list, sharing the sidebar height with Agents behind a 1 px `border` divider. A 30 px heading row has an 11.5 px `dim` "Spaces" label and a 26 px + button. Rows are 30 px (28 px for worktrees), 8 px horizontal padding, radius 7, gap 9. The active row is a `selected` wash; hover is `hover`. A space shows an 18 px radius-5 letter square when Space marks is Letter, otherwise a 9 px rounded-3 color dot (or a 13 px emoji when the name starts with one). A worktree row is indented 22 px with a 13 px branch icon. Spaces on other machines get 26 px machine headers with a 13 px monitor or server icon, a 6 px connection dot, and add or login controls.
 - **Agents.** The shipped `sheet-side` Agents list. A 30 px heading row has an 11.5 px "Agents" label in `dim`, a live count, and a 14 px sort button. Rows are 30 px, 8 px horizontal padding, radius 7, gap 9. A row is a 16 px program icon, the space and title in 13 px (`foreground`, `muted` for idle), and the status mark described below. Group headings ("Working 1", "Needs you 1", "Done 1", "Idle 1") are 11 px medium and colored by status: blue, orange, green, dim. A parent with helpers has a fold chevron; Helpers sets whether they start open, and your own folds are kept.
@@ -21,32 +21,32 @@ The palette is [Solarized](https://ethanschoonover.com/solarized/) by Ethan Scho
 - **Tab bar.** 46 px tall across the work column, `chrome`, and a window drag handle. The shipped `sheet-tabs` draws 35 px tabs bottom-aligned with 13 px horizontal padding, gap 7, radius 9 at the top corners, and 12.5 px text. The active tab is `background` (`#fdf6e3` light, `#002b36` dark) with `foreground` text; inactive tabs are `chrome` with `muted` text. A tab shows a 14 px program icon, its live or given name, a working spinner or status dot, and a close x. The + button is 26 px. Files and Changes are 28 px buttons with 14 px icons: transparent chrome when closed, `selected` (`#268bd22e`) with `foreground` text when open. When the sidebar is hidden, a 28 px Show sidebar button sits at the left. On Windows and Linux the bar draws minimize, maximize and close at the right; on macOS the native traffic lights are over the sidebar.
 - **Terminal.** The work body is `canvas`, with a 10 px margin around the active tab's panes. Each pane has a radius-9 background and no outline. Split panes are separated by the Pane gaps value: 0, 4, 8 or 12 px of `canvas`. Unfocused panes are veiled 16% toward the terminal background. A lone pane keeps the inset and header.
 - **Pane header.** 30 px on top of each pane: `background`, 1 px `border` bottom rule, 10 px horizontal padding, 8 px gap, 12 px text. It shows the program icon and name in `foreground`, the folder in `dim`, and the status mark. On hover it adds split-right, split-down, zoom and close buttons (14 px icons, 3 px padding, radius 4). Clicking the header focuses that pane.
-- **Terminal type.** JetBrains Mono 13 px, weight 400 (bold 700), line height 1.1, cell width 1, padding 8 px vertical and 16 px horizontal. The terminal background is `background`; the text is `terminal_foreground` (`#657b83` light, `#839496` dark). The UI font is Geist; the mods keep their own sizes. These are the Solarized defaults: with Typography → My settings, the font family, size, weight, line height, cell width, and UI font follow Settings → Size and fonts. The 8/16 padding stays.
+- **Terminal type.** JetBrains Mono 13 px, weight 400 (bold 700), line height 1.1, cell width 1, padding 8 px vertical and 16 px horizontal. The terminal background is `background`; the text is `terminal_foreground` (`#586e75` light, `#839496` dark). The UI font is Geist; the mods keep their own sizes. These are the Solarized defaults: with Typography → My settings, the font family, size, weight, line height, cell width, and UI font follow Settings → Size and fonts. The 8/16 padding stays.
 - **Files and Changes panel.** Hidden by default. When opened it is a 340 px column (min 280, max 760) of `chrome` with 10 px padding, behind a 1 px `border` divider. It is a stack: Files first, Changes second. Both are the shipped mods with `{ "bare": true }`, so the panel chrome shows through and the mods draw a 32 px header. Clicking the open button again hides the column.
-- **Status strip.** 28 px, `chrome`, 1 px `border` top rule, 14 px horizontal padding, 16 px gaps, 11.8 px `muted`. From the left: a monitor or server icon and "This computer" or the machine name; a branch icon and branch when the space has one; a 6 px dot and "N agents"; when any agent is blocked, "· N needs you" in `#cb4b16`. On the right, the command-palette shortcut in `dim`; clicking it opens the palette.
+- **Status strip.** 28 px, `chrome`, 1 px `border` top rule, 14 px horizontal padding, 16 px gaps, 11.8 px `muted`. From the left: a monitor or server icon and "This computer" or the machine name; a branch icon and branch when the space has one; a 6 px dot and "N agents"; when any agent is blocked, "· N needs you" in `blocked`. On the right, the command-palette shortcut in `dim`; clicking it opens the palette.
 
 **The palette:**
 
-Base tones and accents are the same in both appearances:
+Base tones and accents are the same in both appearances. The ANSI array and base tones stay canonical; the UI accent and status roles are accessible tints derived from the canonical accents:
 
 | Name | Hex | Use |
 |---|---|---|
-| base03 | `#002b36` | dark canvas and terminal |
-| base02 | `#073642` | dark chrome and bars |
-| base01 | `#586e75` | dark borders and idle |
-| base00 | `#657b83` | light terminal text, dark dim text |
-| base0 | `#839496` | light dim text, dark terminal text |
-| base1 | `#93a1a1` | light borders, dark foreground |
-| base2 | `#eee8d5` | light chrome and bars |
-| base3 | `#fdf6e3` | light canvas and terminal |
+| base03 | `#002b36` | dark canvas and terminal; light foreground |
+| base02 | `#073642` | dark chrome and bars; light muted and dim text |
+| base01 | `#586e75` | dark borders; light terminal text and idle ring |
+| base00 | `#657b83` | ANSI bright black; light input border |
+| base0 | `#839496` | dark terminal text, dark idle ring and input border |
+| base1 | `#93a1a1` | light borders; dark muted and dim text; dark cursor |
+| base2 | `#eee8d5` | light chrome and bars; dark foreground |
+| base3 | `#fdf6e3` | light canvas and terminal; dark accent foreground |
 | yellow | `#b58900` | ANSI yellow |
-| orange | `#cb4b16` | blocked, ANSI bright red |
+| orange | `#cb4b16` | ANSI bright red; canonical orange, source of the `blocked` tint |
 | red | `#dc322f` | ANSI red |
 | magenta | `#d33682` | ANSI magenta |
-| violet | `#6c71c4` | ANSI bright magenta, unknown |
-| blue | `#268bd2` | accent, focus, working, ANSI blue |
+| violet | `#6c71c4` | ANSI bright magenta; canonical violet, source of the `unknown` tint |
+| blue | `#268bd2` | ANSI blue; canonical accent, source of the `accent`, `solid`, and `working` tints |
 | cyan | `#2aa198` | ANSI cyan, default space avatar |
-| green | `#859900` | done, ANSI green |
+| green | `#859900` | ANSI green; canonical green, source of the `done` tint |
 
 The theme roles:
 
@@ -54,21 +54,21 @@ The theme roles:
 |---|---|---|
 | `background`, `canvas` | `#fdf6e3` | `#002b36` |
 | `chrome`, `surface`, `popover` | `#eee8d5` | `#073642` |
-| `raised` | `#fdf6e3` | `#0a4551` |
+| `raised` | `#fdf6e3` | `#002b36` |
 | `border` | `#93a1a1` | `#586e75` |
-| `input` | `#657b83` | `#657b83` |
-| `foreground` | `#586e75` | `#93a1a1` |
-| `terminal_foreground` | `#657b83` | `#839496` |
-| `muted` | `#657b83` | `#839496` |
-| `dim` | `#839496` | `#657b83` |
-| `accent`, `solid` | `#268bd2` | `#268bd2` |
-| `accent_foreground`, `solid_foreground` | `#fdf6e3` | `#fdf6e3` |
+| `input` | `#657b83` | `#839496` |
+| `foreground` | `#002b36` | `#eee8d5` |
+| `terminal_foreground` | `#586e75` | `#839496` |
+| `muted` | `#073642` | `#93a1a1` |
+| `dim` | `#073642` | `#93a1a1` |
+| `accent`, `solid` | `#176492` | `#5aa8dc` |
+| `accent_foreground`, `solid_foreground` | `#fdf6e3` | `#002b36` |
 | `selection` | `#eee8d5` | `#073642` |
-| `working` | `#268bd2` | `#268bd2` |
-| `blocked` | `#cb4b16` | `#cb4b16` |
-| `done` | `#859900` | `#859900` |
-| `idle` | `#839496` | `#586e75` |
-| `unknown` | `#6c71c4` | `#6c71c4` |
+| `working` | `#176492` | `#5aa8dc` |
+| `blocked` | `#82300e` | `#ecbd9e` |
+| `done` | `#48610c` | `#99ab1c` |
+| `idle` | `#586e75` | `#839496` |
+| `unknown` | `#49549b` | `#9c9ed4` |
 | `hover` | `#586e7514` | `#93a1a11a` |
 | `selected` | `#268bd22e` | `#268bd22e` |
 | `cursor` | `#586e75` | `#93a1a1` |
@@ -86,11 +86,11 @@ ansi12 #839496   ansi13 #6c71c4   ansi14 #93a1a1   ansi15 #fdf6e3
 
 - **Light and dark.** The layout's `theme` object names `solarized-light` and `solarized-dark`; the system appearance (or `settings.json`'s `appearance`) picks the half. The swap is live and needs no restart. The theme picker overrides the pair and stays on the layout.
 - **Layout options.** Pane gaps, Sidebar button, Space marks, Helpers, and Typography appear under Settings → Look while Solarized is active. Pane gaps patches the `main` pane frame's `gap` to 0, 4, 8 or 12. Sidebar button and Helpers are read by `sheet-side`, and Space marks by its Spaces list. Typography's `solarized` value keeps the authored type; `settings` clears the font, size, weight, line height, cell width, and UI font fields so Size and fonts applies. Changing an option applies at once and writes the value to `settings.json` under `layouts.solarized`.
-- **Working.** A 12 px spinner in `#268bd2` in the agent row and pane header, spinning once per 900 ms. The group heading is "Working N" in blue.
-- **Blocked.** An 18 px `Needs you` pill in the agent row and pane header: 6 px horizontal padding, radius 5, background `#cb4b1626`, text `#cb4b16` at 10.5 px semibold. In the compact rail it becomes a 14 px `!` badge. The group heading is "Needs you N" in orange, and the status strip adds "· N needs you" in orange.
-- **Done.** A 7 px `#859900` dot in the agent row and pane header. The group heading is "Done N" in green. Looking at a done agent turns it idle.
-- **Idle.** A 7 px hollow ring with a 1.5 px `idle` border and no fill. The group heading is "Idle N" in dim. The pane header shows no status mark for idle.
-- **Spaces.** Click a row to select that space; right-click for its menu; drag a row to reorder within its machine. A 2 px `#268bd2` line shows the drop. The + button makes a new space; a machine header's + makes one on that machine. Click a machine header to fold its group. A worktree is indented under its checkout. Hovering a row washes it with `hover`.
+- **Working.** A 12 px spinner in `working` (`#176492` light, `#5aa8dc` dark) in the agent row and pane header, spinning once per 900 ms. The group heading is "Working N" in `working`.
+- **Blocked.** An 18 px `Needs you` pill in the agent row and pane header: 6 px horizontal padding, radius 5, background `blocked + 26` (a 15% tint), text `blocked` (`#82300e` light, `#ecbd9e` dark) at 10.5 px semibold. In the compact rail it becomes a 14 px `!` badge. The group heading is "Needs you N" in `blocked`, and the status strip adds "· N needs you" in `blocked`.
+- **Done.** A 7 px `done` (`#48610c` light, `#99ab1c` dark) dot in the agent row and pane header. The group heading is "Done N" in `done`. Looking at a done agent turns it idle.
+- **Idle.** A 7 px hollow ring with a 1.5 px `idle` border and no fill. The group heading is "Idle N" in `muted`. The pane header shows no status mark for idle.
+- **Spaces.** Click a row to select that space; right-click for its menu; drag a row to reorder within its machine. A 2 px `accent` line shows the drop. The + button makes a new space; a machine header's + makes one on that machine. Click a machine header to fold its group. A worktree is indented under its checkout. Hovering a row washes it with `hover`.
 - **Agents.** Click a row to focus its pane. Click a group heading to fold it. A parent with helpers has a 14 px chevron; click it to show or hide that agent's helpers. The sort button opens Priority or Grouped by space. Hover a row for the pin control. Hovering a row washes it with `hover`.
 - **Tabs.** Click to select, double-click to rename, drag to reorder, right-click for the tab menu, and click the x to close. The + button opens the new-tab menu at 250 x 512 px. Files and Changes show the panel and select that stack child; clicking the active one hides the panel. `sheet-tabs` remembers the open panel per space. Tabs that do not fit collect under the ‹ and › buttons.
 - **Panes.** Click a pane header to focus it. Hover the header for split-right, split-down, zoom and close. Drag a pane by the app's top-center grip to move or swap it; Escape or dropping outside cancels. No outline marks focus; unfocused panes are veiled 16%.
@@ -200,7 +200,7 @@ There is no `colors` object at the root. Every role color lives in the two theme
 ```json
 {
   "background": "#fdf6e3",
-  "foreground": "#657b83",
+  "foreground": "#586e75",
   "selection": "#eee8d5",
   "cursor": "#586e75",
   "ansi": [
@@ -220,20 +220,20 @@ There is no `colors` object at the root. Every role color lives in the two theme
     "selected": "#268bd22e",
     "border": "#93a1a1",
     "input": "#657b83",
-    "foreground": "#586e75",
-    "terminal_foreground": "#657b83",
-    "muted": "#657b83",
-    "dim": "#839496",
-    "accent": "#268bd2",
+    "foreground": "#002b36",
+    "terminal_foreground": "#586e75",
+    "muted": "#073642",
+    "dim": "#073642",
+    "accent": "#176492",
     "accent_foreground": "#fdf6e3",
-    "solid": "#268bd2",
+    "solid": "#176492",
     "solid_foreground": "#fdf6e3",
     "selection": "#eee8d5",
-    "working": "#268bd2",
-    "blocked": "#cb4b16",
-    "done": "#859900",
-    "idle": "#839496",
-    "unknown": "#6c71c4"
+    "working": "#176492",
+    "blocked": "#82300e",
+    "done": "#48610c",
+    "idle": "#586e75",
+    "unknown": "#49549b"
   }
 }
 ```
@@ -258,25 +258,25 @@ There is no `colors` object at the root. Every role color lives in the two theme
     "chrome": "#073642",
     "surface": "#073642",
     "popover": "#073642",
-    "raised": "#0a4551",
+    "raised": "#002b36",
     "hover": "#93a1a11a",
     "selected": "#268bd22e",
     "border": "#586e75",
-    "input": "#657b83",
-    "foreground": "#93a1a1",
+    "input": "#839496",
+    "foreground": "#eee8d5",
     "terminal_foreground": "#839496",
-    "muted": "#839496",
-    "dim": "#657b83",
-    "accent": "#268bd2",
-    "accent_foreground": "#fdf6e3",
-    "solid": "#268bd2",
-    "solid_foreground": "#fdf6e3",
+    "muted": "#93a1a1",
+    "dim": "#93a1a1",
+    "accent": "#5aa8dc",
+    "accent_foreground": "#002b36",
+    "solid": "#5aa8dc",
+    "solid_foreground": "#002b36",
     "selection": "#073642",
-    "working": "#268bd2",
-    "blocked": "#cb4b16",
-    "done": "#859900",
-    "idle": "#586e75",
-    "unknown": "#6c71c4"
+    "working": "#5aa8dc",
+    "blocked": "#ecbd9e",
+    "done": "#99ab1c",
+    "idle": "#839496",
+    "unknown": "#9c9ed4"
   }
 }
 ```
@@ -326,6 +326,7 @@ Show the layout with `layout.switch { name: "solarized" }`. The sidebar top and 
 - **Traffic lights.** The layout puts them at (14, 16). `sheet-side`'s top keeps the search field and toggle on the right, so no extra left pad is needed. If you add left-side content to the top, reserve the traffic lights' width on windowed macOS. On macOS fullscreen and on other platforms there are no native lights.
 - **The active tab is `background`, not `raised`.** `sheet-tabs` paints the active tab with the theme's `background`, so it meets the terminal sheet below it. The tab bar is `chrome`; that contrast is what separates the active tab. If you repaint the tab bar canvas, the active tab stops standing out.
 - **Alpha in theme colors.** The theme files use `#rrggbbaa` for `hover` and `selected`. Herdr 0.1.21 accepts them. If a future version rejects alpha in theme files, replace them with solid approximations or move the values back into a layout `colors` object, accepting that both appearances then share them.
+- **Accessible accents are tints.** The ANSI array and base tones stay canonical, but the UI accent and status roles are not the raw Solarized accent hexes: `accent`, `solid`, and `working` use a darker blue in light and a lighter blue in dark; `blocked`, `done`, and `unknown` are tinted for contrast on their surfaces. If you edit a role, check it against both `chrome` and `canvas`, and for `blocked` also check its 15% tinted pill background. Keep `accent_foreground` and `solid_foreground` on base03 in the dark theme and base3 in the light theme.
 - **Sizes and limits.** Sidebar 44 to 420 px; Spaces and Agents share the sidebar height (weight 1, min 90 px each); sidebar top 46 px; sidebar footer 32 px; tab bar 46 px with 35 px tabs; status 28 px; pane header 30 px; pane radius 9 px; pane gap 0, 4, 8 or 12 px from the option, default 0. The panel stays between 280 and 760 px. Sizes are written at zoom 1 and scale with the app zoom.
 - **Fonts.** The terminal font is JetBrains Mono 13 px at zoom 1; the UI font is Geist. Both ship with Herdr 0.1.21. A missing font falls back to JetBrains Mono. The build was checked on Herdr 0.1.21.
 - **What runs.** No custom mod. `sheet-tabs`, `pane`, and `workspace-status` run no programs. `files` and `changes` read the focused folder and run `git`. `sheet-side` runs `git` in space folders; for remote spaces it uses `hc` and `exec` through the machine, so it can reach another machine. The layout starts no programs.
@@ -340,8 +341,8 @@ Show the layout with `layout.switch { name: "solarized" }`. The sidebar top and 
 - With Pane gaps on its default Off, splitting a pane gives two cards that touch with no canvas gap; choosing 8 restores an 8 px gap.
 - Sidebar button → Fold to rail makes the top toggle shrink the sidebar to 76 px on macOS or 44 px elsewhere, with the rail lists and the `»` expand button. Hide makes the sidebar disappear, shows the 8 px margin, and puts a 28 px Show sidebar button at the left of the tab bar; that button restores the sidebar.
 - Space marks → Letter shows an 18 px square with the space's first letter or emoji; Color shows the color dot. Helpers → Folded starts each agent's helpers folded; Show starts them open. Your own per-agent fold is kept.
-- With the system in light mode (or `settings.json`'s `appearance` set to `"light"`), the sidebar is `#eee8d5`, the terminal and canvas are `#fdf6e3`, borders are `#93a1a1`, and text is `#586e75` / `#657b83`.
-- Set `settings.json`'s `appearance` to `"dark"`: without a restart, the sidebar turns `#073642`, the terminal and canvas turn `#002b36`, borders turn `#586e75`, and text turns `#93a1a1` / `#839496`. Remove the key to return to the system appearance.
+- With the system in light mode (or `settings.json`'s `appearance` set to `"light"`), the sidebar is `#eee8d5`, the terminal and canvas are `#fdf6e3`, borders are `#93a1a1`, foreground text is `#002b36`, muted and dim text are `#073642`, and terminal text is `#586e75`.
+- Set `settings.json`'s `appearance` to `"dark"`: without a restart, the sidebar turns `#073642`, the terminal and canvas turn `#002b36`, borders turn `#586e75`, foreground text turns `#eee8d5`, muted and dim text turns `#93a1a1`, terminal text is `#839496`, and `raised` is `#002b36`. Remove the key to return to the system appearance.
 - With Typography on Solarized, the terminal is JetBrains Mono at 13. `herdr-app status` shows `"font_size": 13.0`; the terminal text is visibly smaller than the old 14 px build.
 - Typography → My settings removes the "This layout sets its own" note from the Size and fonts rows. Changing Terminal font, Terminal font weight, Terminal line height, Terminal cell width, or Interface font changes this layout at once. `herdr-app status` reflects a changed font size. Switching back to Solarized restores 13 / 400 / 110% / cell width 1 and leaves the person's settings untouched.
 - Size and fonts also shows Zoom and Terminal scroll speed; both already follow settings with either Typography value.
