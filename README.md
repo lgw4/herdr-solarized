@@ -1,6 +1,6 @@
 # Solarized for Herdr
 
-A Herdr layout built around Ethan Schoonover's [Solarized](https://ethanschoonover.com/solarized/) palette. It ships a matched light and dark theme, follows the system appearance, and swaps between them live. The layout uses Herdr's default sidebar and tab chrome, with a 46 px tab bar, an inset terminal with no outline, a collapsible Files/Changes panel, and a 28 px status strip under the work column.
+A Herdr layout built around Ethan Schoonover's [Solarized](https://ethanschoonover.com/solarized/) palette. It ships a matched light and dark theme, follows the system appearance, and swaps between them live. The layout uses Herdr's default sidebar and tab chrome, with a 46 px tab bar, an inset terminal with a blue focus outline in splits, a collapsible Files/Changes panel, and a 28 px status strip under the work column.
 
 | Light | Dark |
 |---|---|
@@ -16,7 +16,8 @@ The terminal previews show illustrative content. A fresh install shows whatever 
 - **Typography you can change.** Solarized defaults to JetBrains Mono 13 px, weight 400, 110% line height, and cell width 1. A Typography option switches to your own **Size and fonts** settings.
 - **Canonical palette.** The full 16-color Solarized ANSI palette and canonical base tones, with accessible UI tints where small text needs more contrast. Geist for the UI.
 - **One blue accent.** Focus, selection, working status, and interactive controls use Solarized blue or its accessible tint; everything else stays in the base tones.
-- **Quiet panes.** Every pane has a 30 px header and a 10 px inset. No outline is drawn; unfocused panes are veiled 16%.
+- **Quiet panes.** Every pane has a 30 px header and a 10 px inset. A lone pane has no outline; in a split, the focused pane gets a 1 px blue outline and unfocused panes are veiled 28%.
+- **Clear selection.** Selected rows use a stronger blue wash, terminal selection has a distinct blue-tinted background, and Space marks defaults to Letter so spaces do not rely on color alone.
 - **Files and Changes.** A resizable side panel using Herdr's shipped `files` and `changes` mods in bare mode.
 - **Status strip.** Machine, git branch, agent count, blocked count, and the command palette hint, under the work column beside the sidebar footer.
 
@@ -64,7 +65,7 @@ The layout declares the same four options as Herdr's default layout, plus a Sola
 |---|---|---|---|
 | Pane gaps | Off, 4, 8, 12 | Off | Space between split panes. |
 | Sidebar button | Fold to rail, Hide | Fold to rail | What the sidebar toggle does. Hide adds a restore button to the tab bar. |
-| Space marks | Color, Letter | Color | Whether spaces show a color dot or a lettered square. |
+| Space marks | Color, Letter | Letter | Whether spaces show a color dot or a lettered square. |
 | Helpers | Show, Folded | Show | Whether an agent's helpers start shown or folded. Your own folds are kept. |
 | Typography | Solarized, My settings | Solarized | **Solarized** keeps JetBrains Mono 13, weight 400, 110% line height, and cell width 1. **My settings** releases those fields to the global **Size and fonts** controls. |
 

@@ -85,7 +85,7 @@
       "kind": "choice",
       "label": "Space marks",
       "description": "How spaces are marked in the sidebar.",
-      "default": "color",
+      "default": "letter",
       "choices": [
         {
           "value": "color",
@@ -309,7 +309,16 @@
                       "gap": 8,
                       "radius": 9,
                       "background": "background",
-                      "veil": 0.16,
+                      "border": {
+                        "width": 1,
+                        "color": "background"
+                      },
+                      "focus": {
+                        "width": 1,
+                        "color": "accent"
+                      },
+                      "focus_lone": false,
+                      "veil": 0.28,
                       "lone": true,
                       "header": {
                         "content": {
