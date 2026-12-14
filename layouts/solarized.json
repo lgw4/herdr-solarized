@@ -245,7 +245,7 @@
               "id": "sidebar-footer",
               "type": "block",
               "size": {
-                "px": 32
+                "px": 28
               },
               "content": {
                 "mod": "sheet-side",
@@ -365,21 +365,24 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "size": {
+                "weight": 1
+              }
+            },
+            {
+              "id": "status",
+              "type": "block",
+              "size": {
+                "px": 28
+              },
+              "content": {
+                "mod": "workspace-status"
+              }
             }
           ]
         }
       ]
-    },
-    {
-      "id": "status",
-      "type": "block",
-      "size": {
-        "px": 28
-      },
-      "content": {
-        "mod": "workspace-status"
-      }
     }
   ]
 }

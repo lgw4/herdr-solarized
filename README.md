@@ -1,6 +1,6 @@
 # Solarized for Herdr
 
-A Herdr layout built around Ethan Schoonover's [Solarized](https://ethanschoonover.com/solarized/) palette. It ships a matched light and dark theme, follows the system appearance, and swaps between them live. The layout uses Herdr's default sidebar and tab chrome, with a 46 px tab bar, an inset terminal with no outline, a collapsible Files/Changes panel, and a 28 px status strip.
+A Herdr layout built around Ethan Schoonover's [Solarized](https://ethanschoonover.com/solarized/) palette. It ships a matched light and dark theme, follows the system appearance, and swaps between them live. The layout uses Herdr's default sidebar and tab chrome, with a 46 px tab bar, an inset terminal with no outline, a collapsible Files/Changes panel, and a 28 px status strip under the work column.
 
 | Light | Dark |
 |---|---|
@@ -18,7 +18,7 @@ The terminal previews show illustrative content. A fresh install shows whatever 
 - **One blue accent.** Focus, selection, working status, and interactive controls use Solarized blue or its accessible tint; everything else stays in the base tones.
 - **Quiet panes.** Every pane has a 30 px header and a 10 px inset. No outline is drawn; unfocused panes are veiled 16%.
 - **Files and Changes.** A resizable side panel using Herdr's shipped `files` and `changes` mods in bare mode.
-- **Status strip.** Machine, git branch, agent count, blocked count, and the command palette hint.
+- **Status strip.** Machine, git branch, agent count, blocked count, and the command palette hint, under the work column beside the sidebar footer.
 
 ## Requirements
 
